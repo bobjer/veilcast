@@ -1,14 +1,16 @@
 # VeilCast
 
-**Look into the camera while you read your notes. Make one keystroke sound like two.**
+**You stopped sharing your screen. Can your microphone still give you away?**
 
-VeilCast changes your gaze on video calls and plays decoy clicks sampled from your own keyboard. It runs locally and never reads which keys you press.
+VeilCast is an experimental **video call privacy** tool for macOS and Windows. It changes where you appear to look and plays decoy clicks sampled from your own keyboard. The Rust engine runs locally and never reads which keys you press.
+
+**Can AI tell the difference?** In our [blind test](#can-an-ai-hear-the-difference), a model mistook 3 of 12 decoys for real keystrokes. Your real clicks can still be heard.
 
 **macOS 14+ · Windows x64 · Rust · v0.3.6**
 
 [Download for macOS](https://github.com/bobjer/veilcast/releases/download/v0.3.6/VeilCast-0.3.6-macOS-arm64.zip) · [Download for Windows](https://github.com/bobjer/veilcast/releases/download/v0.3.6/VeilCast-0.3.6-windows-x64.zip) · [SHA256 checksums](https://github.com/bobjer/veilcast/releases/download/v0.3.6/SHA256SUMS.txt)
 
-[Try it](#try-it) · [Blind test results](#can-an-ai-hear-the-difference) · [Build and verify](docs/verification.md)
+[Privacy checklist](#how-to-protect-personal-information-on-video-calls) · [Try it](#try-it) · [Blind test results](#can-an-ai-hear-the-difference) · [Build and verify](docs/verification.md)
 
 ## Which side looks like it’s reading?
 
@@ -41,6 +43,14 @@ Four independent sessions heard numbered WAV files without the answer key. Each 
 On v0.3.6, the model still got **75% right**. We reused one keyboard recording in one room. Nobody typed live during the calls. This test measures whether a model can distinguish the clips. It tells us nothing about whether a password can be recovered.
 
 [Inspect all 96 decisions](docs/acoustic-replay.csv) · [Read the experiment log](docs/acoustic-replay.md) · [Compare the earlier digital tests](docs/call-validation.md)
+
+## How to protect personal information on video calls
+
+[Acoustic side-channel research](https://arxiv.org/abs/2308.01074) has shown that a trained model can classify keystrokes recorded over Zoom under controlled conditions. VeilCast plays decoy clicks, but the original clicks remain audible and its experiments do not establish whether typed information can be recovered.
+
+- **Keyboard sound leakage.** Before typing sensitive information, mute the mic in your meeting app and turn off Keyboard Echo. Stay quiet during calibration because the samples can capture speech.
+- **Webcam privacy.** Keep private screens, papers and reflections out of frame. Gaze correction changes eye movement. It leaves the rest of your surroundings visible.
+- **Check the outgoing video.** Select OBS Virtual Camera in your meeting app and check its preview. On Windows, VeilCast passes through the original frame if the detector finds no face or more than one.
 
 ## Try it
 
