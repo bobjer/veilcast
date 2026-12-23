@@ -1,0 +1,95 @@
+<!doctype html><meta charset="utf-8"><title>VeilCast WebRTC check</title>
+<script>
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+async function send(name,data) {
+ const r=await fetch('/'+name,{method:'POST',body:data});
+ if(!r.ok) throw Error('POST '+name+' '+r.status);
+}
+async function receive(key) {
+ const r = await fetch('/'+key);
+ if(!r.ok) throw Error(key+' unavailable');
+ return r.json();
+}
+async function run() {
+ const physical=await (await fetch('/physical')).json();
+ const mac=location.hash==='#mac';
+ const id=mac?'mac':'receiver';
+ const peer=new RTCPeerConnection({iceServers:[]});
+ const ac=new AudioContext({sampleRate:48000}); await ac.resume();
+ if(ac.sampleRate!==48000)throw Error('rate');
+ const video=document.createElement('video');video.muted=true;video.loop=true;video.playsInline=true;
+ const clip=await (await fetch('/video')).blob();
+ video.src=URL.createObjectURL(clip);await video.play();
+ const track=video.captureStream().getVideoTracks()[0];
+ let mic;
+ if(mac){
+   const input=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,autoGainControl:false,noiseSuppression:false}});
+   mic=input.getAudioTracks()[0];
+ }else{
+   const tone=ac.createOscillator(),gain=ac.createGain(),dest=ac.createMediaStreamDestination();
+   gain.gain.value=.02;tone.frequency.value=330;tone.connect(gain).connect(dest);tone.start();mic=dest.stream.getAudioTracks()[0];
+ }
+ const local=new MediaStream([track,mic]);
+ for(const t of local.getTracks())peer.addTrack(t,local);
+ let saved=null, rx, rms=0;
+ const listen=document.createElement('video');listen.muted=true;listen.autoplay=true;
+ peer.ontrack=e=>{
+  if(e.track.kind==='video'){listen.srcObject=e.streams[0];listen.play();return;}
+  rx=ac.createMediaStreamSource(new MediaStream([e.track]));
+  const recorder=ac.createScriptProcessor(2048,1,1);
+  recorder.onaudioprocess=event=>{
+   const x=event.inputBuffer.getChannelData(0);
+   for(let i=0;i<x.length;i+=32)rms=Math.max(rms,Math.abs(x[i]));
+   if(saved)saved.push(x.slice());
+  };
+  rx.connect(recorder).connect(ac.destination);
+ };
+ const connected=new Promise((ok,fail)=>{
+  const timer=setTimeout(()=>fail(Error('ICE timeout '+peer.iceConnectionState)),18000);
+  peer.onconnectionstatechange=()=>{if(peer.connectionState==='connected'){clearTimeout(timer);ok();}};
+ });
+ async function publish(){
+  await peer.setLocalDescription();
+  await Promise.race([new Promise(r=>peer.onicegatheringstatechange=()=>{if(peer.iceGatheringState==='complete')r()}),wait(3000)]);
+  await send(id+'-sdp',JSON.stringify(peer.localDescription));
+ }
+ if(mac){await publish();await peer.setRemoteDescription(await receive('receiver-sdp'))}
+ else{await peer.setRemoteDescription(await receive('mac-sdp'));await publish()}
+ await connected;
+ await send(id+'-connected','1');
+ await receive((mac?'receiver':'mac')+'-connected');
+ for(const mode of ['raw','aec']){
+   if(mac){
+     if(mode==='aec'){
+       const next=(await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:{exact:true},noiseSuppression:false,autoGainControl:false}})).getAudioTracks()[0];
+       await peer.getSenders().find(s=>s.track===mic).replaceTrack(next);
+       mic.stop();mic=next;
+     }
+     if(physical&&mic.label.replace(/^Default - /i, '').replace(/ \((?:[\da-f]{4}:[\da-f]{4}|Built-in)\)$/i, '') !== window.expectedPhysicalMicrophone)throw Error("Check physical microphone");
+     const s=mic.getSettings();
+     await send(mode+'-go',JSON.stringify({input:physical?'physical':'file',aec:s.echoCancellation,noise:s.noiseSuppression,gain:s.autoGainControl}));
+     await receive(mode+'-end');
+   }else{
+     await receive(mode+'-go'); await wait(1300);
+     saved=[];
+     if(physical){
+       await wait(750);
+       await send(mode+'-play','1');
+       await wait(16100);
+     }else await wait(30000);
+     const buffers=saved;saved=null;
+     await send(mode+'.pcm',new Blob(buffers));
+     await send(mode+'-end','1');
+   }
+ }
+ const stats=await peer.getStats();
+ const result={rms,videoTime:listen.currentTime};
+ for(const s of stats.values()){
+  if(s.type==='inbound-rtp') result[s.kind]={bytes:s.bytesReceived,packets:s.packetsReceived,lost:s.packetsLost,frames:s.framesDecoded,codec:stats.get(s.codecId)?.mimeType};
+  if(s.type==='candidate-pair'&&s.state==='succeeded'&&s.nominated)result.connection={protocol:stats.get(s.localCandidateId)?.protocol,rtt:s.currentRoundTripTime};
+ }
+ await send(id+'-stats',JSON.stringify(result)); await receive((mac?'receiver':'mac')+'-stats');
+ peer.close();mic.stop(); await ac.close();video.pause();local.getTracks().forEach(t=>t.stop());
+}
+run().catch(e=>send('error',location.hash+' '+e.name+' '+e.message));
+</script>

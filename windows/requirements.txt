@@ -1,0 +1,8 @@
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+pyvirtualcam==0.13.0
+cv2-enumerate-cameras==1.4.0
+pillow==11.3.0
+sounddevice==0.5.3
+pyinstaller==6.16.0

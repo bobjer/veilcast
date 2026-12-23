@@ -1,0 +1,17 @@
+/target/
+/build/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+
+# Local signing material and configuration
+.env
+.env.*
+*.provisionprofile
+*.mobileprovision
+*.p12
+*.p8
+*.pem
+*.key
+/.venv/
+__pycache__/

@@ -1,0 +1,55 @@
+{
+  "version": "0.3.3",
+  "platform": {
+    "arch": "x86_64-pc-windows-gnu",
+    "rustc": "1.88.0",
+    "python": "3.11.14",
+    "obs": "33.0.3"
+  },
+  "package": {
+    "zip_sha256": "1C6022402F1278100DABDD127CFB4E26835B868EBF20286ADA742D64C117725C",
+    "exe_sha256": "E3B9F23017F06B857993640886824A7EFC6EC14B4F236A152A4B4DB7F5929F3C",
+    "core_sha256": "059DDC54C8BD3D8A68E9751487793CEA1863F3B58142570184DC8D373A9503D2"
+  },
+  "checks": {
+    "rust": 22,
+    "adapter": 4,
+    "tk_controls": true,
+    "visible_window": null,
+    "physical_capture": null,
+    "call": null
+  },
+  "input": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "frames": 90,
+    "gaze": "call",
+    "detector": "mediapipe",
+    "settings": "default except mode",
+    "seed": "random per session"
+  },
+  "loopback": {
+    "sender": "VeilCast.exe",
+    "device": "OBS Virtual Camera",
+    "reader": "DirectShow",
+    "akiyo": {
+      "frames": 90,
+      "changed_frames": 90,
+      "eye_detections": 178,
+      "shoulder_detections": 180,
+      "restored_max": 1,
+      "loopback_distinct_matches": 88,
+      "seconds": 3.547
+    },
+    "johnny": {
+      "frames": 90,
+      "changed_frames": 90,
+      "eye_detections": 175,
+      "shoulder_detections": 180,
+      "restored_max": 0,
+      "loopback_distinct_matches": 89,
+      "seconds": 3.812
+    }
+  }
+}

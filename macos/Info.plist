@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>org.veilcast.VeilCast</string>
+<key>CFBundleName</key><string>VeilCast</string>
+<key>CFBundleExecutable</key><string>VeilCast</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>10</string>
+<key>CFBundleShortVersionString</key><string>0.3.6</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSCameraUseContinuityCameraDeviceType</key><true/>
+<key>NSCameraUsageDescription</key><string>VeilCast обрабатывает изображение на этом Mac и показывает результат.</string>
+<key>NSMicrophoneUsageDescription</key><string>VeilCast добавляет синтетические щелчки к звуку микрофона на этом Mac.</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>

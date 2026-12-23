@@ -1,0 +1,7 @@
+id,clip,first_frame,last_frame,expression_augmented_A,expression_choice_A,expression_augmented_B,expression_choice_B,gaze_augmented_reader,gaze_C,gaze_D
+01,Johnny,0,89,left,tie,right,right,D,call,call
+02,Akiyo,210,299,left,tie,right,tie,C,reading,reading
+03,Johnny,210,299,right,right,left,left,C,call,call
+04,Johnny,105,194,right,right,left,left,D,call,call
+05,Akiyo,0,89,left,tie,right,tie,C,reading,reading
+06,Akiyo,105,194,right,tie,left,tie,D,reading,reading

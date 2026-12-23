@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>org.veilcast.VeilCast.Camera</string>
+<key>CFBundleName</key><string>VeilCast Camera</string>
+<key>CFBundleDisplayName</key><string>VeilCast Camera</string>
+<key>CFBundleExecutable</key><string>VeilCastCamera</string>
+<key>CFBundlePackageType</key><string>SYSX</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>NSSystemExtensionUsageDescription</key><string>Передаёт обработанное видео VeilCast приложениям видеосвязи.</string>
+<key>CMIOExtension</key><dict><key>CMIOExtensionMachServiceName</key><string>TEAM_PREFIX.org.veilcast.VeilCast.Camera</string></dict>
+</dict></plist>

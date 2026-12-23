@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>org.veilcast.VeilCast.Audio</string>
+<key>CFBundleName</key><string>VeilCast Microphone</string>
+<key>CFBundleExecutable</key><string>VeilCastAudio</string>
+<key>CFBundlePackageType</key><string>BNDL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFPlugInDynamicRegistration</key><false/>
+<key>CFPlugInFactories</key><dict><key>5BBA998D-EFD7-432A-A04D-D58116365605</key><string>VeilCastFactory</string></dict>
+<key>CFPlugInTypes</key><dict><key>443ABAB8-E7B3-491A-B985-BEB9187030DB</key><array><string>5BBA998D-EFD7-432A-A04D-D58116365605</string></array></dict>
+</dict></plist>
