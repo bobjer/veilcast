@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeilCast — Video Call Privacy for macOS &amp; Windows</title>
+<meta name="description" content="Can AI hear what you type? Try two blind tests and explore local gaze correction and decoy keyboard clicks for video calls on macOS and Windows.">
+<meta name="theme-color" content="#070b0e">
+<link rel="canonical" href="https://bobjer.github.io/veilcast/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your mic hears more than your voice.">
+<meta property="og:description" content="Can AI hear what you type? Try two blind tests and explore local gaze correction and decoy keyboard clicks for video calls on macOS and Windows.">
+<meta property="og:url" content="https://bobjer.github.io/veilcast/">
+<meta property="og:image" content="https://bobjer.github.io/veilcast/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VeilCast eye crossed by a sound wave. Can AI hear what you type?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bobjer.github.io/veilcast/media/share.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "VeilCast",
+  "url": "https://bobjer.github.io/veilcast/",
+  "description": "Can AI hear what you type? Try two blind tests and explore local gaze correction and decoy keyboard clicks for video calls on macOS and Windows.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": [
+    "macOS 14 or later (Apple Silicon)",
+    "Windows x64"
+  ],
+  "softwareVersion": "0.3.6",
+  "image": "https://bobjer.github.io/veilcast/media/share.png",
+  "downloadUrl": "https://github.com/bobjer/veilcast/releases/tag/v0.3.6",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="#main"><img src="mark.svg" alt="" width="40" height="34">VeilCast</a>
+<nav aria-label="Main"><a href="#tests">Blind tests</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#collab">Collaborate</a></nav>
+<a class="git" href="https://github.com/bobjer/veilcast">GitHub <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></header>
+<main id="main">
+<section class="hero wrap">
+<div class="hero-art"><img src="media/iris.webp" width="1600" height="1320" alt="" fetchpriority="high"></div>
+<div class="copy"><div class="eyebrow"><i></i> Video call privacy experiment</div>
+<h1>Your mic hears<br>more than<br><em>your voice.</em></h1>
+<p>Can AI hear what you type or tell where you’re looking? VeilCast adds decoy keyboard clicks and adjusts your gaze during video calls. The effects run locally.</p>
+<div class="actions"><a class="button" href="#download"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg> Get VeilCast</a><a class="button secondary" href="#tests"><span class="triangle"></span>Try the blind tests</a></div>
+<div class="platforms">macOS 14+ &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; v0.3.6</div>
+</div></section>
+<section id="tests" class="band"><div class="wrap">
+<div class="section-title"><div><div class="eyebrow">01 &nbsp; / &nbsp; Blind tests</div><h2>Can you tell?</h2></div>
+<p>Two quick challenges. No camera, microphone or sign-up needed. Your answers stay in this tab.</p></div>
+<div class="testgrid">
+<article><div class="testhead"><span>01A &nbsp; / &nbsp; Gaze</span><button class="link" id="switch">Switch clip ↻</button></div>
+<h3>Which side looks like reading?</h3>
+<div class="frame"><img id="gaze" src="media/johnny.jpg" width="768" height="384" alt="Two synchronized views of the same face with different gaze patterns" loading="lazy"><span>A</span><span>B</span><button aria-label="Play gaze animation" id="motion">▶ Play</button></div>
+<div class="options" id="eyes"><button>Left · A</button><button>Right · B</button></div>
+<p id="eyeanswer" role="status">Watch for a quick jump back to the start of a line.</p></article>
+<article><div class="testhead"><span>01B &nbsp; / &nbsp; Sound</span><button class="link" id="shuffle">Shuffle ↻</button></div>
+<h3>Which click is the decoy?</h3>
+<div class="sound">
+<button class="listen" aria-label="Play click A"><b>A</b><canvas width="660" height="130" aria-hidden="true"></canvas><span class="play"><span class="triangle"></span></span></button><button class="listen" aria-label="Play click B"><b>B</b><canvas width="660" height="130" aria-hidden="true"></canvas><span class="play"><span class="triangle"></span></span></button>
+</div><div class="options" id="ears"><button>Click A</button><button>Click B</button></div>
+<p id="earanswer" role="status">Play both sounds, then choose. These two clips fooled the model in both runs.</p></article>
+</div>
+<noscript>Enable JavaScript to play the challenges. The results and downloads are available below.</noscript>
+</div></section>
+<section id="results" class="wrap block">
+<div class="eyebrow">02 &nbsp; / &nbsp; The evidence</div><h2>What did the AI hear?</h2>
+<div class="scoregrid"><div><div class="big">3<span> / 12</span></div><h3>Decoys mistaken for real clicks</h3>
+<p>GPT-6.3 Astra also called three real clicks fake. It got <strong>18 of 24 right</strong> in each run with VeilCast 0.3.6.</p></div>
+<div class="chart"><div class="testhead">Version <span>Correct answers out of 24</span></div>
+<div class="bar"><b>0.3.5</b><span>Echo cancellation off</span><strong>20/24</strong><div><i style="width:83.33333333333333%"></i></div></div><div class="bar"><b>0.3.5</b><span>Echo cancellation on</span><strong>18/24</strong><div><i style="width:75%"></i></div></div><div class="bar"><b>0.3.6</b><span>Echo cancellation off</span><strong>18/24</strong><div><i style="width:75%"></i></div></div><div class="bar"><b>0.3.6</b><span>Echo cancellation on</span><strong>18/24</strong><div><i style="width:75%"></i></div></div>
+</div></div>
+<p>In four blind sessions, Astra heard numbered clips from the receiving end of WebRTC calls. Both recorded keystrokes and decoys played through the same speakers into a physical microphone. We reused one keyboard recording. Nobody typed live.</p>
+<p>The sound challenge above uses two handpicked samples before transmission. The model heard them after transmission. The experiment measured click classification. <strong>Password recovery remains untested.</strong></p>
+<div class="links"><a href="media/results.csv" download>All 96 decisions <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg></a><a href="https://github.com/bobjer/veilcast/blob/main/docs/acoustic-replay.md">Test notes (RU) <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div>
+<div class="vision"><h3>What about the eyes?</h3><div><p>In an earlier video test, Astra labeled both Video Call clips correctly. It also changed its answer on an identical control clip. Two short videos can show an effect, but they can’t establish reliability across faces.</p><a href="https://github.com/bobjer/veilcast/blob/main/docs/expression/astra/call-eyes.csv">See the video trials <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div></div>
+</section>
+<section id="how" class="band"><div class="wrap"><div class="eyebrow">03 &nbsp; / &nbsp; How it works</div>
+<h2>Two signals. One call.</h2>
+<div class="steps"><div><span>01 / Camera</span><h3>Choose a gaze</h3><p>Look toward the lens, follow a face on screen, simulate reading or leave your eyes alone. VeilCast sends the processed picture through OBS Virtual Camera.</p></div>
+<div><span>02 / Microphone</span><h3>Teach it your clicks</h3><p>Type for six seconds without speaking. Keyboard Echo learns the sound, never which keys you press. It replays short clicks through your speakers.</p></div>
+<div><span>03 / Meeting app</span><h3>Check your preview</h3><p>Select OBS Virtual Camera and your physical microphone. On Windows, the original frame passes through when the detector sees no face or several faces.</p></div></div>
+<aside><strong>Typing something sensitive?</strong> Turn off Keyboard Echo and mute your mic. Real clicks can still get through.</aside>
+</div></section>
+<section class="wrap block" id="download"><div class="eyebrow">04 &nbsp; / &nbsp; Download</div><h2>Try VeilCast <em>0.3.6</em></h2>
+<p>Free download. Local Rust processing. Russian controls with English setup guides.</p>
+<div class="downloads">
+<div><h3>macOS 14+ · Apple Silicon</h3><p>Requires OBS Studio. The app is ad hoc signed. Apple hasn’t notarized it, so macOS may block launch.</p><a class="button" href="https://github.com/bobjer/veilcast/releases/download/v0.3.6/VeilCast-0.3.6-macOS-arm64.zip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg> Download for Mac</a><a href="https://github.com/bobjer/veilcast#macos">Setup guide <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div>
+<div><h3>Windows · x64</h3><p>Extract the full ZIP and keep <code>_internal</code> beside the app. Use the included script to check OBS Virtual Camera.</p><a class="button" href="https://github.com/bobjer/veilcast/releases/download/v0.3.6/VeilCast-0.3.6-windows-x64.zip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg> Download for Windows</a><a href="https://github.com/bobjer/veilcast/blob/main/windows/README.md">Setup guide <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div>
+</div>
+<div class="links"><a href="https://github.com/bobjer/veilcast/releases/download/v0.3.6/SHA256SUMS.txt">SHA-256 checksums <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a><a href="https://github.com/bobjer/veilcast/releases">All releases <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div>
+</section>
+<section id="faq" class="band"><div class="wrap faq"><div><div class="eyebrow">05 &nbsp; / &nbsp; FAQ</div><h2>Video call <br>privacy</h2></div><div>
+<details><summary>Can AI hear what I type during a video call?</summary><p>In a controlled study, researchers trained a classifier to identify individual keys from typing sounds recorded over Zoom. That <a href="https://arxiv.org/abs/2308.01074">acoustic side-channel research</a> used specific training data. Our experiment asks a different question. Can a listener tell a recorded click from a replay? We haven’t tested password recovery.</p></details>
+<details><summary>How do I prevent data leaks during video calls?</summary><p>Share one window, silence notifications and keep documents and reflections out of frame. Before typing anything sensitive, turn off Keyboard Echo and mute your meeting microphone. Turn off the camera if the picture itself is sensitive. VeilCast leaves your actual keystrokes audible.</p></details>
+<details><summary>Does this protect against AI surveillance?</summary><p>VeilCast changes some of the cues available to a viewer. It cannot stop someone from recording a call, transcribing speech or analyzing faces. For AI meeting privacy, check who can record, which bots have joined and how long transcripts are kept.</p></details>
+<details><summary>What about Zoom privacy tools and Teams meeting privacy?</summary><p>VeilCast uses OBS Virtual Camera. In Zoom or Microsoft Teams, select it as the video source if available, keep your physical microphone selected and check the outgoing preview. The blind tests used browser WebRTC. The results don’t establish performance in either meeting app.</p></details>
+<details><summary>What does keyboard eavesdropping protection actually require?</summary><p>To protect against keystroke inference, keep typing sounds out of the call whenever possible. VeilCast adds decoys through speakers. Echo cancellation may remove them, and headphones can keep them from reaching the mic. Never rely on decoys alone for sensitive input.</p></details>
+<details><summary>What should I check for video interview privacy?</summary><p>Check the interviewer’s recording policy and whether camera effects are permitted. Ask about alternatives to automated assessment. Gaze direction alone cannot tell someone what you’re reading or why you looked away.</p></details>
+<details><summary>What stays on my computer?</summary><p>The effects run locally. Keyboard Echo keeps up to 32 short audio samples in memory until the session stops. Nearby speech may be sampled during calibration. Video Call mode may reuse small eye patches for up to two seconds. Optional MOV recording on macOS saves audio and video to disk. Your meeting app still sends the call to other participants.</p></details>
+</div></div></section>
+<section class="wrap block" id="collab"><div class="eyebrow">06 &nbsp; / &nbsp; Collaboration</div><h2>I’d love to collaborate.</h2>
+<p>Can you run an independent blind test, improve the audio model or help bring VeilCast to Linux? I’d love to hear from you. Share your idea on GitHub and leave private recordings out of public issues.</p>
+<div class="actions"><a class="button" href="https://github.com/bobjer/veilcast/issues/new">Start a conversation <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a><button class="button secondary" id="share">Share the challenge <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></button></div><span id="shared" role="status"></span></section>
+</main>
+<footer class="wrap"><a class="brand" href="#main"><img src="mark.svg" width="32" height="26" alt="">VeilCast</a><div>Test media &nbsp; <a href="https://media.xiph.org/video/derf/">Xiph</a> · <a href="https://freesound.org/people/Kleber_KGF/sounds/527716/">Kleber KGF (CC0)</a></div><a href="https://github.com/bobjer/veilcast">GitHub <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></footer>
+</body></html>
